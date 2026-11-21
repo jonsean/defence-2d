@@ -12,7 +12,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func get_target() -> Node2D:
@@ -21,9 +21,8 @@ func get_target() -> Node2D:
 	else:
 		return null
 
-func set_targeting_range(range: float = 100) -> void:
-	targeting_range = range
-	$CollisionShape2D.shape.radius = targeting_range
+func set_targeting_range(targ_range: float = 100) -> void:
+	$CollisionShape2D.shape.radius = targ_range
 
 func _on_body_entered(body: Node2D) -> void:
 	if "targetable" in body:

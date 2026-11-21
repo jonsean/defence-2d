@@ -5,7 +5,8 @@ var DEFAULT_SERVER_IP = "127.0.0.1" # Localhost for testing
 
 @export var player_scene: PackedScene
 
-@onready var menu: Control = $UI/MainMenu
+@onready var mainMenu: Control = $UI/MainMenu
+@onready var buildMenu: Control = $UI/BuildMenu
 @onready var players_container: Node = $World/Players
 
 func _ready() -> void:
@@ -15,7 +16,8 @@ func _ready() -> void:
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Menu"):
-		%MainMenu.visible = !%MainMenu.visible
+		mainMenu.visible = !mainMenu.visible
+		return
 
 # Call this when the user clicks a "Host" button in your UI
 func _on_host_pressed(port) -> void:
@@ -28,7 +30,7 @@ func _on_host_pressed(port) -> void:
 		return
 	
 	multiplayer.multiplayer_peer = peer
-	menu.hide() # Hide lobby UI once connected
+	mainMenu.hide() # Hide lobby UI once connected
 	
 	# Connect signals to handle players joining and leaving
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -48,7 +50,7 @@ func _on_join_pressed(ip: String = DEFAULT_SERVER_IP) -> void:
 		return
 	%AdressLabel.text = ip
 	multiplayer.multiplayer_peer = peer
-	menu.hide()
+	mainMenu.hide()
 	
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
@@ -60,7 +62,7 @@ func _on_connected_to_server() -> void:
 
 func _on_connection_failed() -> void:
 	print("Connection failed.")
-	menu.show()
+	mainMenu.show()
 	multiplayer.multiplayer_peer = null
 
 # SERVER ONLY: When a peer connects, the server instantiates their player

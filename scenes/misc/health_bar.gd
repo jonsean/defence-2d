@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	rotation = -parent.global_rotation
 	var posx = parent.global_position.x - (size.x/2)
@@ -19,15 +19,15 @@ func _process(delta: float) -> void:
 	set_health()
 
 func set_health() -> void:
-	var max:float = 100.0
+	var max_hp:float = 100.0
 	var current:float = 100.0
 	if "max_health" in parent: 
-		max = parent.max_health
+		max_hp = parent.max_health
 	if "current_health" in parent:
 		current = parent.current_health
-	value = (current/max)*100
+	value = (current/max_hp)*100
 	if hide_on_max:
-		if value == max:
+		if value == max_hp:
 			visible = false
 		else:
 			visible = true

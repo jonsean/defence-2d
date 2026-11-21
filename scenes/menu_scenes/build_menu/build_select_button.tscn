@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cons52gy7g227"]
+
+[ext_resource type="Script" uid="uid://cexfx1pjqc2ia" path="res://scenes/menu_scenes/build_menu/build_select_button.gd" id="1_34irm"]
+[ext_resource type="PackedScene" uid="uid://b5suhtdsypd7e" path="res://scenes/constructions/building.tscn" id="2_746pd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3hwg"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="BuildSelectButton" type="CenterContainer" unique_id=133892426]
+script = ExtResource("1_34irm")
+
+[node name="BG" type="ColorRect" parent="." unique_id=687789186]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(0.42143577, 0.6664221, 0.8446483, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1295681600]
+layout_mode = 2
+
+[node name="Building" parent="MarginContainer" unique_id=786895934 instance=ExtResource("2_746pd")]
+
+[node name="FG" type="ColorRect" parent="." unique_id=9475262]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(0.41960785, 0.6666667, 0.84313726, 0)
+
+[node name="Button" type="Button" parent="FG" unique_id=1603120672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3hwg")
+
+[connection signal="pressed" from="FG/Button" to="." method="_on_button_pressed"]

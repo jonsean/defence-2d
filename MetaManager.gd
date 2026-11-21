@@ -10,6 +10,8 @@ func _ready() -> void:
 	print("save path:", SAVE_PATH)
 	load_game()
 	
+	get_tree().root.close_requested.connect(_on_close_requested)
+	
 # --- Exit Handling ---
 func _on_close_requested() -> void:
 	print("Game closing: Saving final meta-progression...")
@@ -39,7 +41,12 @@ func get_save_path() -> String:
 func add_currency(amount: int) -> void:
 	data.currency += amount
 	save_game()
-
+func set_currency(amount: int) -> void: 
+	data.currency = amount
+	save_game()
+func get_currency() -> int:
+	return data.currency
+	
 func spend_currency(amount: int) -> bool:
 	if data.currency >= amount:
 		data.currency -= amount
@@ -47,10 +54,21 @@ func spend_currency(amount: int) -> bool:
 		return true
 	return false
 
-func unlock_structure(structure_id: String) -> void:
+func unlock_structure(structure_id: String) -> bool:
+	# If it's already unlocked return false
+	if structure_id in data.unlocked_structures:
+		return false
+	data.unlocked_structures.append(structure_id)
+	save_game()
+	return true
+	
+func lock_structure(structure_id: String) -> bool:
+	# if it's already locked return false 
 	if structure_id not in data.unlocked_structures:
-		data.unlocked_structures.append(structure_id)
-		save_game()
+		return false
+	data.unlocked_structures.erase(structure_id)
+	save_game()
+	return true
 
 func is_unlocked(structure_id: String) -> bool:
 	return structure_id in data.unlocked_structures

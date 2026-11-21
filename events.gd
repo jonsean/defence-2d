@@ -1,7 +1,14 @@
 extends Node
 
+@warning_ignore("unused_signal")
 signal host_button_signal(port: int)
+@warning_ignore("unused_signal")
 signal join_button_signal(adress: String)
 
+@warning_ignore("unused_signal")
 signal projectile_fired(direction: Vector2, origin: Vector2)
-signal construct_placed(location: Vector2)
+@warning_ignore("unused_signal")
+signal construct_placed(scene: PackedScene)
+
+func _ready() -> void:
+	print("events.gd loaded")

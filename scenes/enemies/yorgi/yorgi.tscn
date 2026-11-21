@@ -37,6 +37,7 @@ shape = SubResource("CircleShape2D_nvpp8")
 autostart = true
 
 [node name="HealthBar" parent="." unique_id=2055246615 instance=ExtResource("2_xqtii")]
+visible = false
 
 [connection signal="body_entered" from="AgroRangeArea2D" to="." method="_on_agro_range_area_2d_body_entered"]
 [connection signal="body_exited" from="AgroRangeArea2D" to="." method="_on_agro_range_area_2d_body_exited"]
