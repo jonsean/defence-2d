@@ -81,7 +81,7 @@ func _on_peer_disconnected(id: int) -> void:
 	if multiplayer.is_server():
 		var player_node = players_container.get_node_or_null(str(id))
 		if player_node:
-			Global.char_list.errase(player_node)
+			Global.charList.erase(player_node)
 			player_node.queue_free()
 
 func add_player(player_instance: Node):
