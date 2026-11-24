@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bv0lkk83co53c" path="res://scenes/menu_scenes/build_menu/build_menu.gd" id="1_iwjoi"]
 [ext_resource type="PackedScene" uid="uid://b5suhtdsypd7e" path="res://scenes/constructions/building.tscn" id="2_iwjoi"]
 [ext_resource type="PackedScene" uid="uid://cons52gy7g227" path="res://scenes/menu_scenes/build_menu/build_select_button.tscn" id="2_uf63g"]
+[ext_resource type="PackedScene" uid="uid://b50hoor0gvull" path="res://scenes/constructions/turret_1/turret.tscn" id="3_0b4fh"]
 
 [node name="BuildMenu" type="Control" unique_id=1137394308]
 layout_mode = 3
@@ -12,7 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iwjoi")
-constructs = Array[PackedScene]([ExtResource("2_iwjoi")])
+constructs = Array[PackedScene]([ExtResource("2_iwjoi"), ExtResource("3_0b4fh")])
 buildingSelectButton = ExtResource("2_uf63g")
 
 [node name="TabContainer" type="TabContainer" parent="." unique_id=1933093477]

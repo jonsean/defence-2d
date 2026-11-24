@@ -1,6 +1,6 @@
 extends Area2D
 
-var  targeting_range = 100.0
+@export var  targeting_range = 100.0
 var targets: Array[Node2D]
 var has_targets = false
 

@@ -88,6 +88,7 @@ func _on_enemy_targeting_area_target_lost() -> void:
 	has_target = false
 
 func _on_gun_timer_timeout() -> void:
+	return
 	if has_target:
 		shoot()
 

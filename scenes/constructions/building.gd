@@ -30,6 +30,11 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("PlaceBuild"):
 			place_building()
 			
+func activate() -> void: 
+	onDisplay = false
+	inPlacementMode = false
+	placed = true
+	active = true
 func set_placement_mode() -> void:
 	preplacement_location = position
 	inPlacementMode = true

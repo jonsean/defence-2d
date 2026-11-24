@@ -8,6 +8,8 @@ signal join_button_signal(adress: String)
 @warning_ignore("unused_signal")
 signal projectile_fired(direction: Vector2, origin: Vector2)
 @warning_ignore("unused_signal")
+signal fire_rigid_body(direction: Vector2, origin:Vector2, projectile: RigidBody2D)
+@warning_ignore("unused_signal")
 signal construct_placed(scene: PackedScene)
 
 func _ready() -> void:

@@ -8,5 +8,10 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _process(_delta: float) -> void:
+	var target = $Gun.current_target
+	if target != null:
+		track_target(target)
+
+func track_target(target: Node2D) -> void:
+	$Sprite2D.look_at(target.global_position)

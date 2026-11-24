@@ -1,6 +1,7 @@
 extends RigidBody2D
 
-var hp = 3
+@export var hp = 3
+@export var speed_default = 400
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -15,3 +16,7 @@ func _on_damage_area_hit(damageDealt: float) -> void:
 		queue_free()
 	if damageDealt <= 0:
 		queue_free()
+
+
+func _on_death_timer_timeout() -> void:
+	queue_free()
