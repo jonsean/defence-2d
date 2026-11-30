@@ -9,5 +9,15 @@ var yorgiCount = 0
 
 var charList: Array[CharacterBody2D]
 
+var snapVector: Vector2 = Vector2(40,40) 
+var world = Node2D
+
 func _ready() -> void:
 	print("global.gd loaded")
+func _set_world(node2d: Node2D):
+	world = node2d
+func _get_world_mouse_pos() -> Vector2:
+	if world != null:
+		return world.get_global_mouse_position() 
+	else: 
+		return Vector2.ZERO

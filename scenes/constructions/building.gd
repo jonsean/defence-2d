@@ -23,8 +23,8 @@ func _input(event: InputEvent) -> void:
 			var world_pos: Vector2 = get_global_mouse_position()
 			
 			# for snapping later
-			# var snapped_pos: Vector2 = world_pos.snapped(Vector2(32, 32))
-			global_position = world_pos
+			var snapped_pos: Vector2 = world_pos.snapped(Vector2(20, 20))
+			global_position = snapped_pos
 		if event.is_action_pressed("CancelBuild"):
 			cancel_placement_mode()
 		if event.is_action_pressed("PlaceBuild"):

@@ -11,7 +11,7 @@ func _on_construct_placed(constructScene: PackedScene) -> void:
 
 	# Grab the clicking peer's world mouse position locally before sending the RPC
 	var world_pos: Vector2 = get_parent().get_global_mouse_position()
-
+	var snapped_pos: Vector2 = world_pos.snapped(Vector2(20, 20))
 	if multiplayer.is_server():
 		_spawn_construct(constructScene.resource_path, world_pos)
 	else:
