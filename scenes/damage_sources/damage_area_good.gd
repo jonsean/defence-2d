@@ -18,5 +18,5 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
-		body.take_damage(dmg)
+		body.take_damage(dmg, get_parent().global_position)
 		hit.emit(dmg)

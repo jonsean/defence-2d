@@ -23,9 +23,9 @@ script = ExtResource("4_ccj64")
 bullet_scene = ExtResource("5_ccj64")
 
 [node name="EnemyTargetingArea" parent="Gun" index="0" unique_id=1856165713 instance=ExtResource("5_k65j1")]
+scale = Vector2(2, 2)
 
 [node name="Timer" type="Timer" parent="Gun" index="1" unique_id=59281743]
-wait_time = 0.1
 autostart = true
 
 [connection signal="timeout" from="Gun/Timer" to="Gun" method="_on_timer_timeout"]
