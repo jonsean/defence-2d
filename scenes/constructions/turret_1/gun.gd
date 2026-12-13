@@ -2,13 +2,17 @@ extends Node
 
 @export var bullet_scene: PackedScene
 var current_target: Node2D
+var targeting_range: float:
+	set(value):
+		targeting_range = value
+		set_range(value)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$Timer.start()
 
 func set_range(r:float):
-	$EnemyTargetingArea.set_targeting_range(r)
+	$EnemyTargetingArea.targeting_range = r
 
 func shoot() -> void:
 	var target: Node2D = $EnemyTargetingArea.get_target()

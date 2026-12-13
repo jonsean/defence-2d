@@ -26,6 +26,8 @@ class_name RangeIndicator
 		segments = maxi(12, value)
 		queue_redraw()
 
+@export var autoRadius = true
+
 func _ready() -> void:
 	# Keep indicators from blocking clicks or physics, and draw behind top details
 	z_index = -1
@@ -41,8 +43,8 @@ func _draw() -> void:
 
 
 func show_range(new_radius: float = -1.0) -> void:
-	var parrent = get_parent()
-	if parrent.inPlacementMode or parrent.active:
+	var parent = get_parent()
+	if parent.inPlacementMode or parent.active:
 		if new_radius >= 0.0:
 			radius = new_radius
 		visible = true
@@ -56,8 +58,3 @@ func show_all_range() -> void:
 	
 func hide_all_range() -> void: 
 	get_tree().call_group("range_indicators", "hide_range")
-
-
-func _on_tree_entered() -> void:
-	if "radius" in get_parent():
-		radius = get_parent().radius

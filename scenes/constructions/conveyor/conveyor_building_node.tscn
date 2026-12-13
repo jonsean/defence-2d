@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://s4y38ut78mxs"]
+
+[ext_resource type="PackedScene" uid="uid://b5suhtdsypd7e" path="res://scenes/constructions/building.tscn" id="1_bdf3f"]
+[ext_resource type="Script" uid="uid://dqwn7mi8ea75m" path="res://scenes/constructions/conveyor/conveyor_building_node.gd" id="2_8umk1"]
+[ext_resource type="PackedScene" uid="uid://c3ibyvtutv2xj" path="res://scenes/constructions/conveyor/conveyor_node.tscn" id="3_8umk1"]
+[ext_resource type="PackedScene" uid="uid://bfbrurq0f4t84" path="res://scenes/misc/RangeIndicator.tscn" id="4_mdua4"]
+
+[node name="Building" unique_id=786895934 instance=ExtResource("1_bdf3f")]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_8umk1")
+conveyorRange = 150.0
+
+[node name="Polygon2D" parent="." index="1" unique_id=1617915381]
+position = Vector2(0, 4.7683716e-07)
+scale = Vector2(0.25, 0.25)
+color = Color(0.6798124, 0.7360354, 0.94496816, 1)
+
+[node name="ConveyorNode" parent="." index="4" unique_id=1612207804 instance=ExtResource("3_8umk1")]
+
+[node name="RangeIndicator" parent="." index="5" unique_id=240845668 instance=ExtResource("4_mdua4")]

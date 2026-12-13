@@ -7,10 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://bfw7uk7ahynlp" path="res://scenes/damage_sources/bb.tscn" id="5_ccj64"]
 [ext_resource type="PackedScene" uid="uid://cepakrmygu0hg" path="res://scenes/damage_sources/enemy_targeting_area.tscn" id="5_k65j1"]
 [ext_resource type="PackedScene" uid="uid://bfbrurq0f4t84" path="res://scenes/misc/RangeIndicator.tscn" id="7_k65j1"]
+[ext_resource type="PackedScene" uid="uid://c3ibyvtutv2xj" path="res://scenes/constructions/conveyor/conveyor_node.tscn" id="8_lc05c"]
 
 [node name="Building" unique_id=786895934 instance=ExtResource("1_8qp8h")]
 script = ExtResource("2_c173h")
-radius = 200.0
+radius = 500.0
 
 [node name="Polygon2D" parent="." index="1" unique_id=1617915381]
 color = Color(0.5449743, 0.54497427, 0.54497427, 1)
@@ -25,11 +26,25 @@ script = ExtResource("4_ccj64")
 bullet_scene = ExtResource("5_ccj64")
 
 [node name="EnemyTargetingArea" parent="Gun" index="0" unique_id=1856165713 instance=ExtResource("5_k65j1")]
-scale = Vector2(2, 2)
 
 [node name="Timer" type="Timer" parent="Gun" index="1" unique_id=59281743]
-autostart = true
 
 [node name="RangeIndicator" parent="." index="5" unique_id=240845668 instance=ExtResource("7_k65j1")]
+radius = null
+fill_color = null
+border_color = null
+border_width = null
+segments = null
+autoRadius = null
+
+[node name="ConveyorNode" parent="." index="7" unique_id=1612207804 instance=ExtResource("8_lc05c")]
+
+[node name="ConveyorRangeIndicator" parent="." index="8" unique_id=1255742016 instance=ExtResource("7_k65j1")]
+radius = null
+fill_color = null
+border_color = null
+border_width = null
+segments = null
+autoRadius = false
 
 [connection signal="timeout" from="Gun/Timer" to="Gun" method="_on_timer_timeout"]

@@ -1,5 +1,8 @@
 extends Node
 
+#variable game settings 
+var constructConveyorRange = 100.0
+var conveyorRange = 150.0
 
 var isHost = false
 var isClient = false

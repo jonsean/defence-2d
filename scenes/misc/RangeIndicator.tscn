@@ -4,5 +4,3 @@
 
 [node name="RangeIndicator" type="Node2D" unique_id=240845668]
 script = ExtResource("1_s8hh8")
-
-[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]

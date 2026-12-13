@@ -7,11 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://bfbrurq0f4t84" path="res://scenes/misc/RangeIndicator.tscn" id="5_cd1ng"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g3hwg"]
-radius = 60.033325
+radius = 30.0
 
 [node name="Building" unique_id=786895934 instance=ExtResource("1_0315f")]
 script = ExtResource("2_2dibk")
 conveyorRange = 100.0
+resourceRange = 30.0
 
 [node name="ConveyorNode" parent="." index="3" unique_id=1612207804 instance=ExtResource("4_gad7h")]
 
@@ -31,4 +32,5 @@ autostart = true
 [node name="RangeIndicator" parent="." index="7" unique_id=240845668 instance=ExtResource("5_cd1ng")]
 
 [connection signal="body_entered" from="ResDetectionArea" to="." method="_on_res_detection_area_body_entered"]
+[connection signal="body_exited" from="ResDetectionArea" to="." method="_on_res_detection_area_body_exited"]
 [connection signal="timeout" from="MineTimer" to="." method="_on_mine_timer_timeout"]

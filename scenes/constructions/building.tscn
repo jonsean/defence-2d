@@ -18,7 +18,7 @@ shape = SubResource("CircleShape2D_g3hwg")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1617915381]
 color = Color(0.35568058, 0.4286193, 0.80632865, 1)
-polygon = PackedVector2Array(-17, -11, 0, -20, 17, -11, 17, 11, 0, 20, -17, 11)
+polygon = PackedVector2Array(-17.32, -10, 0, -20, 17.32, -10, 17.32, 10, 0, 20, -17.32, 10)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1724697860]
 replication_config = SubResource("SceneReplicationConfig_aqcfe")

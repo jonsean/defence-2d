@@ -13,6 +13,8 @@ var onDisplay: bool = true
 var unitSize = Global.unitSize
 var snapFrac = Global.snapFrac
 
+
+var valid_placement_location:bool = true
 var placement_blocked:bool = false
 var blocking_bodies: Array[Node2D]
 
@@ -34,7 +36,7 @@ func _input(event: InputEvent) -> void:
 			global_position = snapped_pos
 		if event.is_action_pressed("CancelBuild"):
 			cancel_placement_mode()
-		if event.is_action_pressed("PlaceBuild") and !placement_blocked:
+		if event.is_action_pressed("PlaceBuild") and !placement_blocked and valid_placement_location:
 			place_building()
 			
 func activate() -> void: 
