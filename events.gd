@@ -11,6 +11,8 @@ signal projectile_fired(direction: Vector2, origin: Vector2)
 signal fire_rigid_body(direction: Vector2, origin:Vector2, projectile: RigidBody2D)
 @warning_ignore("unused_signal")
 signal construct_placed(scene: PackedScene)
+@warning_ignore("unused_signal")
+signal construct_in_placement(scene: PackedScene)
 
 func _ready() -> void:
 	print("events.gd loaded")

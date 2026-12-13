@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bfbrurq0f4t84"]
+
+[ext_resource type="Script" uid="uid://bdvdmr2qb6qot" path="res://scenes/misc/range_indicator.gd" id="1_s8hh8"]
+
+[node name="RangeIndicator" type="Node2D" unique_id=240845668]
+script = ExtResource("1_s8hh8")
+
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]

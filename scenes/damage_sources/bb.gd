@@ -2,6 +2,9 @@ extends RigidBody2D
 
 @export var hp = 3
 @export var speed_default = 400
+
+var shot_from : Node2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass

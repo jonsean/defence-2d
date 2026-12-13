@@ -8,8 +8,8 @@ var active: bool = false
 # when it's in placement mode it should follow the cursore and not be multiplayer synked
 var inPlacementMode: bool = false
 var onDisplay: bool = true
-var preplacement_location: Vector2
 
+var unitSize = Global.unitSize
 
 func _ready():
 	pass
@@ -21,9 +21,11 @@ func _input(event: InputEvent) -> void:
 	if inPlacementMode:
 		if event is InputEventMouseMotion:
 			var world_pos: Vector2 = get_global_mouse_position()
-			
+			var snapped_pos: Vector2 = world_pos.snapped(Vector2(unitSize/2, unitSize/2))
+			collision_layer = 24
+			collision_mask = 24
 			# for snapping later
-			var snapped_pos: Vector2 = world_pos.snapped(Vector2(20, 20))
+			# var snapped_pos: Vector2 = world_pos.snapped(Vector2(40, 40))
 			global_position = snapped_pos
 		if event.is_action_pressed("CancelBuild"):
 			cancel_placement_mode()
@@ -36,13 +38,15 @@ func activate() -> void:
 	placed = true
 	active = true
 func set_placement_mode() -> void:
-	preplacement_location = position
 	inPlacementMode = true
+	onDisplay = false
+	if has_node("RangeIndicator"):
+		$RangeIndicator.show_all_range()
 	
 func cancel_placement_mode() -> void:
-	position = preplacement_location
-	inPlacementMode = false
-	onDisplay = true
+	if has_node("RangeIndicator"):
+		$RangeIndicator.hide_all_range()
+	queue_free()
 	
 func place_building() -> void:
 	var scene = get_building_scene()

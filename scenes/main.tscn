@@ -3,13 +3,14 @@
 [ext_resource type="Script" uid="uid://bvck2gb3u7mi1" path="res://scenes/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://dhoif5owockic" path="res://scenes/char/char.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://uenih8y1wy5t" path="res://scenes/menu_scenes/main_menu.tscn" id="3_8gbba"]
-[ext_resource type="PackedScene" uid="uid://cmvysdmn2iv8f" path="res://Scenes/menu_scenes/build_menu/build_menu.tscn" id="4_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cmvysdmn2iv8f" path="res://scenes/menu_scenes/build_menu/build_menu.tscn" id="4_85g3d"]
 [ext_resource type="PackedScene" uid="uid://cksott12ry645" path="res://scenes/enemies/yorgi/yorgi.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dcrns0a7h68uy" path="res://scenes/enemies.gd" id="4_tbgi4"]
-[ext_resource type="Script" uid="uid://bv0lkk83co53c" path="res://Scenes/menu_scenes/build_menu/build_menu.gd" id="5_ya4ey"]
 [ext_resource type="Script" uid="uid://bi4nnb2hdy8ye" path="res://scenes/world.gd" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://q5icc0sj6k8k" path="res://scenes/projectiles.gd" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bfw7uk7ahynlp" path="res://scenes/damage_sources/bb.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://dnnj0kgh3hwx5" path="res://scenes/level.gd" id="7_trceg"]
+[ext_resource type="PackedScene" uid="uid://dvnk6hmkdk574" path="res://scenes/world_nodes/resource_base.tscn" id="8_a8y0u"]
 [ext_resource type="Script" uid="uid://bh1r7cij1bbku" path="res://scenes/constructs.gd" id="8_tipki"]
 
 [node name="Main" type="Node" unique_id=77812613]
@@ -39,12 +40,19 @@ offset_bottom = 23.0
 
 [node name="BuildMenu" parent="UI" unique_id=1137394308 instance=ExtResource("4_85g3d")]
 visible = false
-script = ExtResource("5_ya4ey")
 
 [node name="World" type="Node2D" parent="." unique_id=24832661]
 script = ExtResource("6_eb6dy")
 
 [node name="Level" type="Node" parent="World" unique_id=78382375]
+script = ExtResource("7_trceg")
+level_hight = 400
+level_width = 400
+baisc_resource = ExtResource("8_a8y0u")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="World/Level" unique_id=584721054]
+_spawnable_scenes = PackedStringArray("uid://dvnk6hmkdk574")
+spawn_path = NodePath("..")
 
 [node name="Players" type="Node" parent="World" unique_id=1892720186]
 

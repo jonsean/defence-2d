@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3ibyvtutv2xj"]
+
+[ext_resource type="Script" uid="uid://k8oeu8j2oeal" path="res://scenes/constructions/conveyor/conveyor_node.gd" id="1_uhpfe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g3hwg"]
+radius = 100.0
+
+[node name="ConveyorNode" type="Area2D" unique_id=1612207804]
+script = ExtResource("1_uhpfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=365127636]
+shape = SubResource("CircleShape2D_g3hwg")
+
+[node name="ConnectionsNode2D" type="Node2D" parent="." unique_id=511001486]
+
+[node name="Line2D" type="Line2D" parent="ConnectionsNode2D" unique_id=1733539218]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

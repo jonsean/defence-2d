@@ -19,7 +19,7 @@ func set_building(building: PackedScene):
 
 func _on_button_pressed() -> void:
 	print("building selction ")
-	building_clicked.emit(building_scene)
-	building_instance.inPlacementMode = true
-	building_instance.onDisplay = false
+	#building_clicked.emit(building_scene) # Nothings connected to this currently
+	Events.construct_in_placement.emit(building_scene)
+	#building_instance.set_placement_mode()
 	

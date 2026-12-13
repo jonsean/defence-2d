@@ -30,7 +30,7 @@ polygon = PackedVector2Array(0, -2, 1, -2, 2, -1, 2, 0, 2, 1, 1, 2, 0, 2, -1, 2,
 replication_config = SubResource("SceneReplicationConfig_hvkbw")
 
 [node name="DeathTimer" type="Timer" parent="." unique_id=283966393]
-wait_time = 2.0
+wait_time = 5.0
 autostart = true
 
 [connection signal="hit" from="DamageAreaGood" to="." method="_on_damage_area_hit"]

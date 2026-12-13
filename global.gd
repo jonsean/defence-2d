@@ -11,6 +11,8 @@ var charList: Array[CharacterBody2D]
 
 var snapVector: Vector2 = Vector2(40,40) 
 var world = Node2D
+var unitSize = 40
+@export var resource_density:int = 160
 
 func _ready() -> void:
 	print("global.gd loaded")

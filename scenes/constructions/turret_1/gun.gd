@@ -7,6 +7,8 @@ var current_target: Node2D
 func _ready() -> void:
 	pass # Replace with function body.
 
+func set_range(r:float):
+	$EnemyTargetingArea.set_targeting_range(r)
 
 func shoot() -> void:
 	var target: Node2D = $EnemyTargetingArea.get_target()
@@ -16,6 +18,7 @@ func shoot() -> void:
 	var direction:Vector2 = (toVec - fromVec).normalized()
 	
 	var bullet = bullet_scene.instantiate()
+	bullet.shot_from = get_parent()
 	Events.fire_rigid_body.emit(direction, fromVec, bullet)
 	
 func _on_timer_timeout() -> void:
