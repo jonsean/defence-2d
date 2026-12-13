@@ -1,6 +1,7 @@
 extends Node
 
 var unitSize = Global.unitSize
+var snapFrac = Global.snapFrac
 func _ready() -> void:
 	Events.construct_placed.connect(_on_construct_placed)
 
@@ -11,7 +12,7 @@ func _on_construct_placed(constructScene: PackedScene) -> void:
 
 	# Grab the clicking peer's world mouse position locally before sending the RPC
 	var world_pos: Vector2 = get_parent().get_global_mouse_position()
-	var snapped_pos: Vector2 = world_pos.snapped(Vector2(unitSize/2, unitSize/2))
+	var snapped_pos: Vector2 = world_pos.snapped(Vector2(unitSize/snapFrac, unitSize/snapFrac))
 	if multiplayer.is_server():
 		_spawn_construct(constructScene.resource_path, snapped_pos)
 	else:

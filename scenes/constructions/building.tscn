@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dlr5d8m5ecrq5" path="res://scenes/constructions/building.gd" id="1_aqcfe"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g3hwg"]
-radius = 20.0
+radius = 17.029387
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_aqcfe"]
 properties/0/path = NodePath(".:global_position")
@@ -22,3 +22,11 @@ polygon = PackedVector2Array(-17, -11, 0, -20, 17, -11, 17, 11, 0, 20, -17, 11)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1724697860]
 replication_config = SubResource("SceneReplicationConfig_aqcfe")
+
+[node name="BuildCollisionArea" type="Area2D" parent="." unique_id=1032096889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildCollisionArea" unique_id=1770144563]
+shape = SubResource("CircleShape2D_g3hwg")
+
+[connection signal="body_entered" from="BuildCollisionArea" to="." method="_on_build_collision_area_body_entered"]
+[connection signal="body_exited" from="BuildCollisionArea" to="." method="_on_build_collision_area_body_exited"]
