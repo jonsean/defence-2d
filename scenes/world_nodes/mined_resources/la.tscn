@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d0b456tb4qjye"]
+
+[ext_resource type="Texture2D" uid="uid://b3ajsjmpu68iu" path="res://scenes/world_nodes/mined_resources/New Piskel.png" id="1_fs4qq"]
+[ext_resource type="PackedScene" uid="uid://h0hi0y3l1853" path="res://scenes/world_nodes/mined_resources/mined_resource.tscn" id="1_p6q60"]
+[ext_resource type="Script" uid="uid://bpgpuq0rp8lax" path="res://scenes/world_nodes/mined_resources/la.gd" id="2_pcbj3"]
+
+[node name="La" unique_id=1359297566 instance=ExtResource("1_p6q60")]
+script = ExtResource("2_pcbj3")
+
+[node name="TextureRect" type="TextureRect" parent="." index="0" unique_id=1956265945]
+offset_right = 3.0
+offset_bottom = 3.0
+texture = ExtResource("1_fs4qq")
+expand_mode = 1

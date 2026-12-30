@@ -29,7 +29,6 @@ func take_damage(dmg:int = 1, from:Vector2 = Vector2.INF, shot_from_node: Node2D
 	if current_target_node == null and from != Vector2.INF:
 		drift_direction = from - global_position
 	if shot_from_node != null: 
-		print(shot_from_node)
 		current_target_node = shot_from_node
 
 func death() -> void: 

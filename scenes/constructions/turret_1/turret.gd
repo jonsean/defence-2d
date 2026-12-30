@@ -22,12 +22,21 @@ func _process(_delta: float) -> void:
 	if target != null:
 		track_target(target)
 
+func activate() -> void:
+	super()
+	Global.turrets += 1
+	print("turret placed")
+	
 func track_target(target: Node2D) -> void:
 	$Sprite2D.look_at(target.global_position)
 
 func _apply_radius_to_gun() -> void:
 	if $Gun:
 		$Gun.set_range(radius)
-	
+
+func _exit_tree() -> void:
+	super()
+	if placed:
+		Global.turrets -= 1 
 	
 	

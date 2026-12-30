@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bc8tfl47lomf8"]
+
+[ext_resource type="Script" uid="uid://ceq6smdtji5hh" path="res://scenes/menu_scenes/resource_bar/resource_bar.gd" id="1_s0meq"]
+[ext_resource type="Texture2D" uid="uid://d32cw40yav7rt" path="res://scenes/world_nodes/La.png" id="2_evpl3"]
+
+[node name="ResourceBar" type="PanelContainer" unique_id=759227136]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+mouse_behavior_recursive = 1
+script = ExtResource("1_s0meq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1123427507]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=448720630]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1348771794]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=2121957052]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("2_evpl3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LaLabel" type="Label" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=818492132]
+unique_name_in_owner = true
+layout_mode = 2
+text = "la"
+
+[node name="UpdateTimer" type="Timer" parent="." unique_id=1239894161]
+autostart = true
+
+[connection signal="timeout" from="UpdateTimer" to="." method="_on_update_timer_timeout"]

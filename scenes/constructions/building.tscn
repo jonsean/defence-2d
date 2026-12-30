@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5suhtdsypd7e"]
 
 [ext_resource type="Script" uid="uid://dlr5d8m5ecrq5" path="res://scenes/constructions/building.gd" id="1_aqcfe"]
+[ext_resource type="PackedScene" uid="uid://ct6lgcj7hej7l" path="res://scenes/misc/text_fade_up.tscn" id="2_v8qwj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g3hwg"]
 radius = 17.029387
@@ -12,6 +13,7 @@ properties/0/replication_mode = 1
 
 [node name="Building" type="StaticBody2D" unique_id=786895934]
 script = ExtResource("1_aqcfe")
+floatLable = ExtResource("2_v8qwj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103041500]
 shape = SubResource("CircleShape2D_g3hwg")
@@ -28,5 +30,6 @@ replication_config = SubResource("SceneReplicationConfig_aqcfe")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BuildCollisionArea" unique_id=1770144563]
 shape = SubResource("CircleShape2D_g3hwg")
 
+[connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="BuildCollisionArea" to="." method="_on_build_collision_area_body_entered"]
 [connection signal="body_exited" from="BuildCollisionArea" to="." method="_on_build_collision_area_body_exited"]

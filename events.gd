@@ -14,5 +14,8 @@ signal construct_placed(scene: PackedScene)
 @warning_ignore("unused_signal")
 signal construct_in_placement(scene: PackedScene)
 
+
+signal added_mined_resource(resource: MinedResource)
+
 func _ready() -> void:
 	print("events.gd loaded")

@@ -1,8 +1,25 @@
 extends Node
 
+# available resources 
+var laStandby:Array[La]
+var storedLa: int = 0
+
+# world numbers 
+var mines: int = 0
+var turrets: int = 0
+var buildings: int = 0
+var hubs: int = 0
+
+# Progression variables 
+var conveyorSpeedMultiplier = 1
+var mineSpeedMultiplier = 1
+
 #variable game settings 
 var constructConveyorRange = 100.0
 var conveyorRange = 150.0
+var conveyorSpeed = 100.0
+var conveyorNodes: Array[ConveyorNode]
+var nodeCount = 0
 
 var isHost = false
 var isClient = false

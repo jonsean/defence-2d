@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ct6lgcj7hej7l"]
+
+[ext_resource type="Script" uid="uid://clijxcxdsqr3t" path="res://scenes/misc/text_fade_up.gd" id="1_o1wp3"]
+
+[node name="TextFadeUp" type="Node2D" unique_id=1568933512]
+script = ExtResource("1_o1wp3")
+
+[node name="Label" type="Label" parent="." unique_id=97146737]
+offset_right = 40.0
+offset_bottom = 23.0

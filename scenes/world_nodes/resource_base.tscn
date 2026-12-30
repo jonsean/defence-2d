@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvnk6hmkdk574"]
 
 [ext_resource type="Script" uid="uid://cl33wt5e6xhf2" path="res://scenes/world_nodes/resource_base.gd" id="1_f50ub"]
-[ext_resource type="Texture2D" uid="uid://d32cw40yav7rt" path="res://scenes/world_nodes/Icon3.png" id="1_xel7j"]
+[ext_resource type="Texture2D" uid="uid://d32cw40yav7rt" path="res://scenes/world_nodes/La.png" id="1_xel7j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g3hwg"]
 radius = 20.0

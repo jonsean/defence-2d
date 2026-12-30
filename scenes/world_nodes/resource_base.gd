@@ -1,2 +1,3 @@
-class_name resource_base
+
 extends StaticBody2D
+class_name ResourceBase

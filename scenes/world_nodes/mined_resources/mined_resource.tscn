@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://h0hi0y3l1853"]
+
+[ext_resource type="Script" uid="uid://xcdh074q3u1" path="res://scenes/world_nodes/mined_resources/mined_resource.gd" id="1_4l2ph"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4l2ph"]
+properties/0/path = NodePath(".:global_posistion")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="MinedResource" type="Node2D" unique_id=1359297566]
+script = ExtResource("1_4l2ph")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1291187334]
+replication_config = SubResource("SceneReplicationConfig_4l2ph")

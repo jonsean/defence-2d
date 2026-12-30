@@ -36,6 +36,7 @@ func _spawn_construct(scene_path: String, world_pos: Vector2) -> void:
 	# will replicate this node if `scene_path` is in its spawnable scenes list.
 	add_child(instance, true)
 	instance.activate()
+
 	
 	if instance is Node2D:
 		instance.global_position = world_pos

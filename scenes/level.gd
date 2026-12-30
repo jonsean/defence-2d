@@ -18,10 +18,6 @@ var resList:Array[Vector2i]
 func _ready() -> void:
 	if !multiplayer.is_server():
 		return
-	leftBoundry = -level_width/2 * unit_size
-	rightBoundry = level_width/2 * unit_size
-	topBoundry = -level_hight/2 * unit_size
-	bottomBoundry = level_hight/2 * unit_size
 	addResources()
 
 
